@@ -4,7 +4,7 @@ Tags: woocommerce, xlsx, email, order, attachment
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.6.15
+Stable tag: 1.7.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -21,6 +21,13 @@ Ce plugin génère automatiquement un fichier Excel (.xlsx) contenant le détail
 3. Aucune configuration nécessaire : le fichier Excel est automatiquement joint aux e-mails de commande en cours
 
 == Changelog ==
+
+= 1.7.0 =
+* Fix - feat: add Cc to shipping email and fix version/HPOS compat.
+* Fix - fix: use ** glob in PHPCS exclude to match subdirectories.
+* Fix - fix: broaden PHPCS exclusion to all wp-plugin-base vendored files.
+* Add - chore: add PHPCS child ruleset to exclude vendored PUC library.
+
 
 = 1.6.15 =
 * Fix - chore: remove temporary debug logging.
