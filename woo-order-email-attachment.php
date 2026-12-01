@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/lib/wp-plugin-base/wp-plugin-base-runtime-updater.php';
 require_once __DIR__ . '/lib/xlsxwriter/xlsxwriter.class.php';
 
-define( 'WOCEA_VERSION', '1.5.0' );
+define( 'WOCEA_VERSION', '1.6.15' );
 define( 'WOCEA_EAN_META_KEY', '_alg_ean' );
 
 add_action(
@@ -32,6 +32,7 @@ add_action(
 	function () {
 		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
 			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
 		}
 	}
 );
@@ -158,6 +159,41 @@ function WOCEA_attach_xlsx( $attachments, $email_id, $order, $email ) { // phpcs
 	return $attachments;
 }
 add_filter( 'woocommerce_email_attachments', 'WOCEA_attach_xlsx', 10, 4 );
+
+/**
+ * @param string   $headers  Email headers.
+ * @param string   $email_id Email identifier.
+ * @param WC_Order $order    Order object.
+ * @return string Modified headers.
+ */
+function WOCEA_cc_shipping_email( $headers, $email_id, $order ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid
+	if ( 'customer_processing_order' !== $email_id ) {
+		return $headers;
+	}
+
+	if ( ! $order instanceof \WC_Order ) {
+		return $headers;
+	}
+
+	$customer_id = $order->get_customer_id();
+	if ( ! $customer_id ) {
+		return $headers;
+	}
+
+	$shipping_email = get_user_meta( $customer_id, 'email_livraison', true );
+	if ( empty( $shipping_email ) || ! is_email( $shipping_email ) ) {
+		return $headers;
+	}
+
+	if ( $shipping_email === $order->get_billing_email() ) {
+		return $headers;
+	}
+
+	$headers .= 'Cc: ' . $shipping_email . "\r\n";
+
+	return $headers;
+}
+add_filter( 'woocommerce_email_headers', 'WOCEA_cc_shipping_email', 10, 3 );
 
 function WOCEA_cleanup_old_files() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid
 	$dir = WOCEA_get_upload_dir();
