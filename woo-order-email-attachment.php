@@ -3,7 +3,7 @@
  * Plugin Name:       YS | Woo Order Email Attachment
  * Plugin URI:        https://github.com/ysaintlary/woo-order-email-attachment
  * Description:       Attache un bon de commande XLSX à l'e-mail « Commande en cours » de WooCommerce.
- * Version: 1.7.0
+ * Version: 1.7.1
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Author:            Yves Saint-Lary
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/lib/wp-plugin-base/wp-plugin-base-runtime-updater.php';
 require_once __DIR__ . '/lib/xlsxwriter/xlsxwriter.class.php';
 
-define( 'WOCEA_VERSION', '1.6.15' );
+define( 'WOCEA_VERSION', '1.7.1' );
 define( 'WOCEA_EAN_META_KEY', '_alg_ean' );
 
 add_action(
@@ -180,7 +180,7 @@ function WOCEA_cc_shipping_email( $headers, $email_id, $order ) { // phpcs:ignor
 		return $headers;
 	}
 
-	$shipping_email = get_user_meta( $customer_id, 'email_livraison', true );
+	$shipping_email = get_user_meta( $customer_id, 'shipping_email', true );
 	if ( empty( $shipping_email ) || ! is_email( $shipping_email ) ) {
 		return $headers;
 	}
