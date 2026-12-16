@@ -2,17 +2,17 @@
 Contributors: ysaintlary
 Tags: woocommerce, xlsx, email, order, attachment
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
 Stable tag: 1.8.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Attache un bon de commande XLSX à l'e-mail « Commande en cours » de WooCommerce.
+Attache un bon de commande XLSX à l'e-mail « Commande terminée » de WooCommerce.
 
 == Description ==
 
-Ce plugin génère automatiquement un fichier Excel (.xlsx) contenant le détail des articles commandés et le joint à l'e-mail « Commande en cours » envoyé au client.
+Ce plugin génère automatiquement un fichier Excel (.xlsx) contenant le détail des articles commandés et le joint à l'e-mail « Commande terminée » envoyé au client.
 
 == Installation ==
 
