@@ -3,7 +3,7 @@
  * Plugin Name:       YS | Woo Order Email Attachment
  * Plugin URI:        https://github.com/ysaintlary/woo-order-email-attachment
  * Description:       Attache un bon de commande XLSX à l'e-mail « Commande terminée » de WooCommerce.
- * Version: 1.7.2
+ * Version: 1.8.0
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Author:            Yves Saint-Lary
