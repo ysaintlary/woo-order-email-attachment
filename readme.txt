@@ -4,7 +4,7 @@ Tags: woocommerce, xlsx, email, order, attachment
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -21,6 +21,12 @@ Ce plugin génère automatiquement un fichier Excel (.xlsx) contenant le détail
 3. Aucune configuration nécessaire : le fichier Excel est automatiquement joint aux e-mails de commande en cours
 
 == Changelog ==
+
+= 1.8.1 =
+* Fix - fix: bump Tested up to WordPress 7.2 and update descriptions.
+* Update - Release 1.8.0.
+* Add - feat: attach order slip and CC to completed order email instead of processing.
+
 
 = 1.8.0 =
 * Add - feat: attach order slip and CC to completed order email instead of processing.
