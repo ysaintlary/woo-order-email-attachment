@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       YS | Woo Order Email Attachment
  * Plugin URI:        https://github.com/ysaintlary/woo-order-email-attachment
- * Description:       Attache un bon de commande XLSX à l'e-mail « Commande en cours » de WooCommerce.
+ * Description:       Attache un bon de commande XLSX à l'e-mail « Commande terminée » de WooCommerce.
  * Version: 1.7.2
  * Requires at least: 6.5
  * Requires PHP:      8.0
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/lib/wp-plugin-base/wp-plugin-base-runtime-updater.php';
 require_once __DIR__ . '/lib/xlsxwriter/xlsxwriter.class.php';
 
-define( 'WOCEA_VERSION', '1.7.1' );
+define( 'WOCEA_VERSION', '1.7.2' );
 define( 'WOCEA_EAN_META_KEY', '_alg_ean' );
 
 add_action(
@@ -105,7 +105,7 @@ function WOCEA_get_upload_dir() { // phpcs:ignore WordPress.NamingConventions.Va
  * @return array Modified attachments.
  */
 function WOCEA_attach_xlsx( $attachments, $email_id, $order, $email ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid, Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
-	if ( 'customer_processing_order' !== $email_id ) {
+	if ( 'customer_completed_order' !== $email_id ) {
 		return $attachments;
 	}
 
@@ -167,7 +167,7 @@ add_filter( 'woocommerce_email_attachments', 'WOCEA_attach_xlsx', 10, 4 );
  * @return string Modified headers.
  */
 function WOCEA_cc_shipping_email( $headers, $email_id, $order ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid
-	if ( 'customer_processing_order' !== $email_id ) {
+	if ( 'customer_completed_order' !== $email_id ) {
 		return $headers;
 	}
 
